@@ -18,6 +18,29 @@ func main() {
 	cards := newDeck()
 	cards.print()
 
+	hand, remainingDeck := deal(cards, 5)
+
+	// Print the hand dealt and the remaining deck
+	fmt.Println("Hand dealt:")
+	hand.print()
+
+	// Print the remaining deck
+	fmt.Println("Remaining deck:")
+	remainingDeck.print()
+
+	title, pages := getBookInfo()
+
+	fmt.Println("Book Title:", title)
+	fmt.Println("Number of Pages:", pages)
+
+	color1, color2, color3 := colors()
+
+	fmt.Println(color1, color2, color3)
+
+	c := color("Red")
+
+	fmt.Println(c.describe("is an awesome color"))
+
 }
 
 func newCard() string {
