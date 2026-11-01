@@ -15,19 +15,8 @@ func main() {
 
 	cardsValue.printWithIndex()
 
-	for index, card := range cardsValue {
-		fmt.Println(index, card)
-	}
-
-	colors := []string{"Red", "Yellow", "Blue"}
-	fmt.Println("Colors:", colors)
-
-	colors = append(colors, "Green")
-	fmt.Println("Updated Colors:", colors)
-
-	for index, color := range colors {
-		fmt.Println(index, color)
-	}
+	cards := newDeck()
+	cards.print()
 
 }
 
