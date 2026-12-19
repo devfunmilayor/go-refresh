@@ -24,21 +24,22 @@ const (
 	LogLevelError
 )
 
-var levelName = map[LogLevel]string{
-	LogLevelTrace: "TRACE",
-	LogLevelDebug: "DEBUG",
-	LogLevelInfo:  "INFO",
-	LogLevelWarn:  "WARN",
-	LogLevelError: "ERROR",
+var levelName = []string{
+	"TRACE",
+	"DEBUG",
+	"INFO",
+	"WARN",
+	"ERROR",
 }
 
 func (l LogLevel) String() string {
-	if name, ok := levelName[l]; ok {
-		return name
+
+	if l < LogLevelTrace || l > LogLevelError {
+		return "UNKNOWN"
 	}
-	return "UNKNOWN"
+	return levelName[l]
 }
 
-func printLogName(l LogLevel) {
-	fmt.Println(l)
+func printLogName(level LogLevel) {
+	fmt.Printf("Log Level: %d %s\n", level, level.String())
 }
