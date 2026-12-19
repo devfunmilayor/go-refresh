@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"log"
+	"os"
+)
 
 type deck []string
 
@@ -35,6 +39,35 @@ func (d deck) printWithIndex() {
 	}
 }
 
+func deal(d deck, handSize int) (deck, deck) {
+
+	//this function takes a deck and a hand size, and returns two decks: one representing the hand dealt and the other representing the remaining cards in the deck.
+	return d[:handSize], d[handSize:]
+}
+
+func getBookInfo() (string, int) {
+	return "War and Peace", 1000
+}
+
+func colors() (string, string, string) {
+	return "red", "yellow", "blue"
+}
+
+type color string
+
+func (c color) describe(description string) string {
+	return string(c) + " " + description
+}
+
+func changeTheWorkingDirectory() {
+
+	fmt.Println("Changing the working directory...")
+
+	if err := os.Chdir("go_cards"); err != nil {
+		log.Fatal(err)
+	}
+}
+
 func newDeck() deck {
 
 	cards := deck{}
@@ -49,25 +82,4 @@ func newDeck() deck {
 	}
 
 	return cards
-}
-
-func deal(d deck, handSize int) (deck, deck) {
-
-	//this function takes a deck and a hand size, and returns two decks: one representing the hand dealt and the other representing the remaining cards in the deck.
-	return d[:handSize], d[handSize:]
-}
-
-
-func getBookInfo() (string, int) {
-    return "War and Peace", 1000
-}
- 
-func colors() (string, string, string) {
-    return "red", "yellow", "blue"
-}
-
-type color string
- 
-func (c color) describe(description string) (string) {
-   return string(c) + " " + description
 }

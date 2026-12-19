@@ -1,9 +1,28 @@
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 func main() {
+	fmt.Println("Connecting to host:", HOST)
+	fmt.Println("Days of the week: ", sunday, monday, tuesday, wednesday, thursday, friday, saturday)
+
+	printLogName(LogLevelTrace)
+	printLogName(LogLevelDebug)
+	printLogName(LogLevelInfo)
+	printLogName(LogLevelWarn)
+	printLogName(LogLevelError)
+
 	card := newCard()
+	invalidCard, err := newInvalidCard()
+	if err != nil {
+		fmt.Println("Card error:", err)
+	} else {
+		fmt.Println("Invalid card:", invalidCard)
+	}
+
 	cardNumber := newCardNumber()
 	fmt.Println(card)
 	fmt.Println("Card Number:", cardNumber)
@@ -41,10 +60,16 @@ func main() {
 
 	fmt.Println(c.describe("is an awesome color"))
 
+	changeTheWorkingDirectory()
+
 }
 
 func newCard() string {
 	return "Five of Diamonds"
+}
+
+func newInvalidCard() (string, error) {
+	return "", errors.New("invalid card")
 }
 
 func newCardNumber() int {
